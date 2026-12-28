@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Školní výpravy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff5ea;color:#183d39;font:18px/1.45 "Segoe UI",Arial,sans-serif}main{max-width:740px;margin:auto;padding:24px 14px}header,.row,footer,button{display:flex;align-items:center;gap:12px}header,.row,footer{justify-content:space-between}header{margin:0 4px 16px;font-weight:800}small,.hint{font-size:16px;color:#496763}article{border-radius:26px;background:white;overflow:hidden;box-shadow:0 8px 30px #233c3010}svg{display:block;width:100%;height:auto}.pad{padding:24px clamp(16px,5vw,36px) 30px}progress{appearance:none;width:100%;height:10px;border:none;border-radius:10px;background:#e4eee8;overflow:hidden;display:block;margin:10px 0 24px}progress::-webkit-progress-bar{background:#e4eee8}progress::-webkit-progress-value{background:#269379}progress::-moz-progress-bar{background:#269379}h1{font-size:clamp(23px,4vw,30px);line-height:1.24;margin:0 0 8px;outline:none}p{margin:8px 0 16px}button{font:inherit;font-weight:650;color:inherit;cursor:pointer;background:white;border:2px solid #d5e4de;border-radius:16px;padding:12px 16px;justify-content:center;min-height:52px}button:focus-visible{outline:3px solid #e99818;outline-offset:2px}.option{width:100%;justify-content:flex-start;text-align:left;margin:11px 0;font-size:19px}.option b{border-radius:50%;background:#edf4ef;flex:0 0 36px;text-align:center;line-height:36px}.multi b{border-radius:9px}.option[aria-pressed=true]{background:#e2f6ec;border-color:#138064}.option[aria-pressed=true] b,.go{background:#076c57;color:white;border-color:#076c57}.option[aria-pressed=true]:after{content:"✓";margin-left:auto}footer{margin-top:24px}.go{padding-inline:24px}button:disabled{opacity:.45;cursor:default}@media(hover:hover){button:hover:enabled{border-color:#168366;box-shadow:0 2px 6px #12473720}}details{margin:18px 4px;font-size:15px}summary{cursor:pointer}.mark{font-size:44px;background:#ffdd79;border-radius:50%;width:84px;line-height:84px;margin:0 auto 12px;font-weight:800}.center{text-align:center}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.review{border-top:2px solid #eaf0ed;padding:18px 0}.review p{margin:5px 0}.bad{color:#a53624}.good{color:#076c57}h2{font-size:22px;margin-top:30px}@media(max-width:500px){main{padding:12px 9px}header{font-size:16px;margin-bottom:10px}.pad{padding-top:16px}.option{padding:10px;font-size:18px}footer{margin-top:18px}.go{padding-inline:16px}.row{font-size:16px}progress{margin-bottom:18px}}
+
+[hidden]{display:none}#home{padding:5px 12px;font-size:16px;min-height:38px}.menu small{margin-left:auto;font-size:26px}.menu:disabled{opacity:.7}.menu:disabled small{font-size:13px;max-width:72px}.menu b{background:#e2f6ec;color:#076c57}.menu:first-of-type{background:#fff7d9;border-color:#efcf66}.row small{text-align:right;max-width:50%}
+</style>
+<main><header><span>Školní výpravy</span><button hidden id="home">⌂ Předměty</button></header>
+<article>
+<svg viewBox="0 0 720 122" aria-hidden="true">
+<rect width="720" height="122" fill="#c6ecf5"/><circle cx="548" cy="48" r="34" fill="#ffce53"/>
+<path fill="white" d="M66 39a17 17 0 0 1 19-17 24 24 0 0 1 44 3q22-3 23 14M382 28q2-12 17-11 13-27 34 0 18-3 20 11"/>
+<path fill="#81b3b0" d="M0 110L184 44 227 60 313 4 460 102 620 45 720 90V122H0"/>
+<path fill="#f3fffb" d="M260 39L313 4 370 42 334 32 319 39 301 25 280 41"/>
+<path fill="#9fc965" d="M0 57Q147 36 360 95Q572 47 720 71V122H0"/>
+<path fill="#48996c" d="M0 76Q113 57 358 98Q622 60 720 87V122H0"/>
+<path fill="#8ad9eb" d="M361 89Q260 98 363 103Q405 106 256 122H488Q483 106 379 101Q309 98 380 89"/>
+<defs><g id="tree"><path stroke="#624739" stroke-width="8" d="M0 0V-28"/><path fill="#155950" d="M-26-10L-12-34H-21L-9-56H-15L0-85 15-56H9L21-34H12L26-10"/><path fill="#237967" d="M0-85L15-56H9L21-34H12L26-10H0"/></g></defs>
+<use href="#tree" transform="translate(103 116) scale(.8)"/><use href="#tree" transform="translate(48 126) scale(1.35)"/><use href="#tree" transform="translate(603 107) scale(.68)"/><use href="#tree" transform="translate(661 121) scale(1.24)"/><use href="#tree" transform="translate(711 126) scale(.88)"/>
+<path fill="#206954" d="M0 98Q116 92 234 122H0M720 95Q610 87 508 122H720"/>
+<path stroke="#234945" stroke-width="3" fill="none" stroke-linecap="round" d="M460 47q8-2 12 5 5-8 13-7M489 26q6-1 10 4 4-6 10-5"/>
+</svg>
+<div class="pad" id="app">Pro spuštění testů otevři stránku v prohlížeči se zapnutým JavaScriptem.</div></article>
+<details><summary>Jak se počítá známka?</summary><p>Za každou úplně správnou odpověď získáš 1 bod. U otázek s více odpověďmi vyber všechny správné možnosti. Každý pokus se hodnotí zvlášť.</p>1 od 90 % · 2 od 75 % · 3 od 50 % · 4 od 25 % · 5 pod 25 %</details>
+</main>
+
+<script>
+const subjects=[
+ {name:'Prvouka',icon:'🌱',tests:[]},
+ {name:'Matematika',icon:'📐',tests:[]},
+ {name:'Český jazyk',icon:'📚',tests:[]},
+ {name:'Angličtina',icon:'💬',tests:[]}
+]
+</script>
+<script src="prvouka.js"></script>
+<script>
+let data,active=false,title
+const home=document.querySelector('#home')
+home.onclick=()=>{if(!active||confirm('Ukončit test? Rozpracované odpovědi se smažou.'))menu()}
+function screen(name,desc){
+ active=false
+ app.innerHTML='<h1 tabindex="-1">'+name+'</h1><p class="hint">'+desc+'</p>'
+ focusTitle()
+}
+function card(label,icon,fn){
+ const b=document.createElement('button')
+ b.className='option menu'
+ b.innerHTML='<b>'+icon+'</b><span>'+label+'</span><small>'+(fn?'›':'Zatím bez testů')+'</small>'
+ if(fn)b.onclick=fn
+ else b.disabled=true
+ app.append(b)
+}
+function menu(){
+ home.hidden=true
+ screen('Co si dnes procvičíš?', 'Vyber si předmět.')
+ subjects.forEach(s=>card(s.name,s.icon,s.tests.length?()=>subject(s):null))
+}
+function subject(s){
+ home.hidden=false
+ screen(s.name,'Vyber si test.')
+ s.tests.forEach(t=>card(t.title,s.icon,()=>topics(s,t)))
+}
+function topics(s,t){
+ screen(t.title,'Zkus celý test nebo si vyber kratší procvičování.')
+ const all=t.questions.map(([page,q,...a])=>({page,q,n:typeof a.at(-1)==="number"?a.pop():1,a}))
+ function offer(label,items){
+ card(label,items.length,()=>{data=items;title=label;start(data)})
+ }
+ offer('Celý test',all)
+ app.insertAdjacentHTML('beforeend','<h2>Krátké testy</h2>')
+ for(const [label,from,to] of t.topics)offer(label,all.filter(x=>x.page>=from&&x.page<=to))
+ card('Zpět na předmět','←',()=>subject(s))
+}
+const app=document.querySelector('#app')
+let list,i,wrong
+function start(items){
+ active=true;list=items.map(({page,q,a,n})=>{
+ let order=a.map((_,j)=>j)
+ for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]]}
+ return {page,q,a,n,order,picks:[]}
+ })
+ i=0;show()
+}
+function focusTitle(){window.scrollTo(0,0);app.querySelector('h1').focus({preventScroll:true})}
+function show(){
+ const {q,n,a,order,picks}=list[i]
+ app.innerHTML=`<div class="row"><strong>Otázka ${i+1} z ${list.length}</strong><small>${list.length===data.length?title:'Oprava chyb'}</small></div>
+ <progress aria-label="Postup" value="${i+1}" max="${list.length}"></progress>
+ <h1 tabindex="-1">${q}</h1><p class="hint" id="hint" aria-live="polite"></p>
+ ${order.map((id,j)=>`<button class="option ${n>1?'multi':''}"><b>${'ABCDE'[j]}</b>${a[id]}</button>`).join('')}
+ <footer><button id="back" ${i?'':'disabled'}>← Zpět</button><button class="go" id="next">${i===list.length-1?'Vyhodnotit':'Další →'}</button></footer>`
+ const buttons=[...app.querySelectorAll('.option')],next=app.querySelector('#next')
+ function paint(){
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',picks.includes(order[j])))
+ next.disabled=picks.length!==n
+ app.querySelector('#hint').textContent=n===1?'Vyber jednu odpověď.':`Vyber ${n} odpovědi. Vybráno ${picks.length} z ${n}.`
+ }
+ buttons.forEach((b,j)=>b.onclick=()=>{
+ const id=order[j],pos=picks.indexOf(id)
+ if(n===1)picks[0]=id
+ else if(pos>=0)picks.splice(pos,1)
+ else if(picks.length<n)picks.push(id)
+ else {app.querySelector('#hint').textContent='Nejdřív klikni na odpověď, kterou chceš zrušit.';return}
+ paint()
+ })
+ app.querySelector('#back').onclick=()=>{i--;show()}
+ next.onclick=()=>{if(++i===list.length)finish();else show()}
+ paint();focusTitle()
+}
+function grade(p){return p>=90?1:p>=75?2:p>=50?3:p>=25?4:5}
+function finish(){
+ active=false;wrong=list.filter(t=>t.picks.length!==t.n||t.picks.some(x=>x>=t.n))
+ const score=list.length-wrong.length,p=100*score/list.length,mark=grade(p)
+ app.innerHTML=`<div class="center"><div class="mark">${mark}</div>
+ <h1 tabindex="-1">Známka ${mark} · ${['','Výborně!','Moc pěkně!','Dobrá práce!','Ještě trochu tréninku','Zkus to po částech'][mark]}</h1>
+ <p>${list.length===data.length?title:'Oprava chyb'} · Správně ${score} z ${list.length} (${Math.floor(p)} %)</p>
+ ${wrong.length?'':'<p>Všechno správně! Máš hotovo.</p>'}
+ <div class="actions">${wrong.length?'<button class="go" id="retry">Procvičit jen chyby ('+wrong.length+')</button>':''}
+ <button id="all">Test znovu</button></div></div>
+ ${wrong.length?'<h2>Podívej se, kde byla chyba</h2>':''}
+ ${wrong.map(t=>`<div class="review"><small>Otázka ${list.indexOf(t)+1} · Učebnice str. ${t.page}</small><p><strong>${t.q}</strong></p><p class="bad">Tvoje odpověď — ${t.picks.map(x=>t.a[x]).join(', ')}</p><p class="good"><b>Správně — ${t.a.slice(0,t.n).join(', ')}</b></p></div>`).join('')}
+ ${wrong.length>2?'<button class="go" id="again">Procvičit jen chyby</button>':''}`
+ app.querySelector('#all').onclick=()=>start(data)
+ app.querySelectorAll('#retry,#again').forEach(b=>b.onclick=()=>start(wrong))
+ focusTitle()
+}
+menu()
+</script></html>
