@@ -5,6 +5,10 @@
 *{box-sizing:border-box}body{margin:0;background:#eff5ea;color:#183d39;font:18px/1.45 "Segoe UI",Arial,sans-serif}main{max-width:740px;margin:auto;padding:24px 14px}header,.row,footer,button{display:flex;align-items:center;gap:12px}header,.row,footer{justify-content:space-between}header{margin:0 4px 16px;font-weight:800}small,.hint{font-size:16px;color:#496763}article{border-radius:26px;background:white;overflow:hidden;box-shadow:0 8px 30px #233c3010}svg{display:block;width:100%;height:auto}.pad{padding:24px clamp(16px,5vw,36px) 30px}progress{appearance:none;width:100%;height:10px;border:none;border-radius:10px;background:#e4eee8;overflow:hidden;display:block;margin:10px 0 24px}progress::-webkit-progress-bar{background:#e4eee8}progress::-webkit-progress-value{background:#269379}progress::-moz-progress-bar{background:#269379}h1{font-size:clamp(23px,4vw,30px);line-height:1.24;margin:0 0 8px;outline:none}p{margin:8px 0 16px}button{font:inherit;font-weight:650;color:inherit;cursor:pointer;background:white;border:2px solid #d5e4de;border-radius:16px;padding:12px 16px;justify-content:center;min-height:52px}button:focus-visible{outline:3px solid #e99818;outline-offset:2px}.option{width:100%;justify-content:flex-start;text-align:left;margin:11px 0;font-size:19px}.option b{border-radius:50%;background:#edf4ef;flex:0 0 36px;text-align:center;line-height:36px}.multi b{border-radius:9px}.option[aria-pressed=true]{background:#e2f6ec;border-color:#138064}.option[aria-pressed=true] b,.go{background:#076c57;color:white;border-color:#076c57}.option[aria-pressed=true]:after{content:"✓";margin-left:auto}footer{margin-top:24px}.go{padding-inline:24px}button:disabled{opacity:.45;cursor:default}@media(hover:hover){button:hover:enabled{border-color:#168366;box-shadow:0 2px 6px #12473720}}details{margin:18px 4px;font-size:15px}summary{cursor:pointer}.mark{font-size:44px;background:#ffdd79;border-radius:50%;width:84px;line-height:84px;margin:0 auto 12px;font-weight:800}.center{text-align:center}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.review{border-top:2px solid #eaf0ed;padding:18px 0}.review p{margin:5px 0}.bad{color:#a53624}.good{color:#076c57}h2{font-size:22px;margin-top:30px}@media(max-width:500px){main{padding:12px 9px}header{font-size:16px;margin-bottom:10px}.pad{padding-top:16px}.option{padding:10px;font-size:18px}footer{margin-top:18px}.go{padding-inline:16px}.row{font-size:16px}progress{margin-bottom:18px}}
 
 [hidden]{display:none}#home{padding:5px 12px;font-size:16px;min-height:38px}.menu small{margin-left:auto;font-size:26px}.menu:disabled{opacity:.7}.menu:disabled small{font-size:13px;max-width:72px}.menu b{background:#e2f6ec;color:#076c57}.menu:first-of-type{background:#fff7d9;border-color:#efcf66}.row small{text-align:right;max-width:50%}
+.menu .badge{display:block;color:#076c57;font-size:15px;font-weight:700}
+.option.menu.done{border-color:#67b79b;background:#e8f8ef;margin-bottom:0}
+.undo{font-size:15px;min-height:40px;padding:6px 12px;border:0;text-decoration:underline;margin-left:auto}
+#done{margin:0 auto 14px}
 </style>
 <main><header><span>Školní výpravy</span><button hidden id="home">⌂ Předměty</button></header>
 <article>
@@ -43,10 +47,35 @@ function screen(name,desc){
  app.innerHTML='<h1 tabindex="-1">'+name+'</h1><p class="hint">'+desc+'</p>'
  focusTitle()
 }
-function card(label,icon,fn){
+let current
+const temporary=new Map()
+function key(s,t,label){return 'skolni-vypravy:hotovo:'+JSON.stringify([s.name,t.title,label])}
+function completed(id){
+ if(temporary.has(id))return temporary.get(id)
+ try{return localStorage.getItem(id)==='1'}catch{return false}
+}
+function setDone({s,t,id},value){
+ try{
+  if(value)localStorage.setItem(id,'1')
+  else localStorage.removeItem(id)
+  temporary.delete(id)
+ }catch{
+  temporary.set(id,value)
+  alert('Prohlížeč nepovolil uložení. Změna vydrží jen do obnovení stránky.')
+ }
+ topics(s,t)
+}
+function card(label,icon,fn,badge=''){
  const b=document.createElement('button')
  b.className='option menu'
  b.innerHTML='<b>'+icon+'</b><span>'+label+'</span><small>'+(fn?'›':'Zatím bez testů')+'</small>'
+ if(badge){
+  b.classList.add('done')
+  const tag=document.createElement('span')
+  tag.className='badge'
+  tag.textContent='✓ '+badge
+  b.querySelector('span').append(tag)
+ }
  if(fn)b.onclick=fn
  else b.disabled=true
  app.append(b)
@@ -59,13 +88,28 @@ function menu(){
 function subject(s){
  home.hidden=false
  screen(s.name,'Vyber si test.')
- s.tests.forEach(t=>card(t.title,s.icon,()=>topics(s,t)))
+ s.tests.forEach(t=>{
+  const count=t.topics.filter(([label])=>completed(key(s,t,label))).length
+  const badges=[]
+  if(completed(key(s,t,'Celý test')))badges.push('Celý test dokončen')
+  if(count)badges.push('Krátké testy: '+count+' z '+t.topics.length)
+  card(t.title,s.icon,()=>topics(s,t),badges.join(' · '))
+ })
 }
 function topics(s,t){
  screen(t.title,'Zkus celý test nebo si vyber kratší procvičování.')
  const all=t.questions.map(([page,q,...a])=>({page,q,n:typeof a.at(-1)==="number"?a.pop():1,a}))
  function offer(label,items){
- card(label,items.length,()=>{data=items;title=label;start(data)})
+ const id=key(s,t,label),done=completed(id)
+ card(label,items.length,()=>{current={s,t,id};data=items;title=label;start(data)},done?'Dokončeno':'')
+ if(done){
+  const undo=document.createElement('button')
+  undo.className='undo'
+  undo.textContent='Zrušit označení'
+  undo.setAttribute('aria-label','Zrušit označení – '+label)
+  undo.onclick=()=>setDone({s,t,id},false)
+  app.append(undo)
+ }
  }
  offer('Celý test',all)
  app.insertAdjacentHTML('beforeend','<h2>Krátké testy</h2>')
@@ -116,11 +160,13 @@ function finish(){
  <h1 tabindex="-1">Známka ${mark} · ${['','Výborně!','Moc pěkně!','Dobrá práce!','Ještě trochu tréninku','Zkus to po částech'][mark]}</h1>
  <p>${list.length===data.length?title:'Oprava chyb'} · Správně ${score} z ${list.length} (${Math.floor(p)} %)</p>
  ${wrong.length?'':'<p>Všechno správně! Máš hotovo.</p>'}
+ <button id="done" class="go">${completed(current.id)?"✓ Dokončeno · Zpět na testy":"✓ Označit jako dokončený"}</button>
  <div class="actions">${wrong.length?'<button class="go" id="retry">Procvičit jen chyby ('+wrong.length+')</button>':''}
  <button id="all">Test znovu</button></div></div>
  ${wrong.length?'<h2>Podívej se, kde byla chyba</h2>':''}
  ${wrong.map(t=>`<div class="review"><small>Otázka ${list.indexOf(t)+1} · Učebnice str. ${t.page}</small><p><strong>${t.q}</strong></p><p class="bad">Tvoje odpověď — ${t.picks.map(x=>t.a[x]).join(', ')}</p><p class="good"><b>Správně — ${t.a.slice(0,t.n).join(', ')}</b></p></div>`).join('')}
  ${wrong.length>2?'<button class="go" id="again">Procvičit jen chyby</button>':''}`
+ app.querySelector('#done').onclick=()=>setDone(current,true)
  app.querySelector('#all').onclick=()=>start(data)
  app.querySelectorAll('#retry,#again').forEach(b=>b.onclick=()=>start(wrong))
  focusTitle()
